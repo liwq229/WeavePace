@@ -1,0 +1,56 @@
+physics_dt: 0.001
+frame_skip: 50
+image_size: 384
+max_seconds: 75.0
+hold_seconds: 0.5
+joint_target_speed: 0.8
+ik_tcp_speed: 0.08
+camera:
+  position: [1.0, -0.95, 0.90]
+  lookat: [0.32, -0.02, 0.40]
+  fovy: 43
+pour:
+  home: [0.32, -0.22, 0.207428]
+  cup: [0.56, 0.115, 0.204]
+  grip_z: 0.065
+  grasp_yaw: 1.0
+  glass_density: 2500.0
+  lip_z: 0.146679
+  target_ml: 60.0
+  tolerance_ml: 6.0
+  spill_limit_ml: 3.0
+  max_corrections: 2
+  stop_margin_ml: 0.5
+  braking_seconds: 0.3
+  precision_ml: 2.0
+fluid:
+  spacing: 0.004
+  fill_height: 0.09
+  iterations: 4
+  viscosity: 0.08
+  coupling_seconds: 0.004
+  outward_winding: true
+  surface_grid: 0.0015
+  surface_sigma: 1.6
+  max_vertices: 20000
+  max_faces: 40000
+
+appearance:
+  samples: 4
+  glass_rgba: ".80 .86 .87 .14"
+  water_rgba: ".035 .48 .72 1"
+
+record_cameras: [external, cup_close, wrist]
+additional_cameras:
+  cup_close:
+    parent: world
+    position: [0.81, -0.27, 0.55]
+    lookat: [0.56, 0.115, 0.30]
+    up: [0, 0, 1]
+    fovy: 40
+  wrist:
+    parent: hand
+    position: [0.075, 0.0, 0.015]
+    lookat: [0.025, 0.0, 0.19]
+    up: [1, 0, 0]
+    fovy: 85

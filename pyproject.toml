@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weavepace"
+version = "0.1.0"
+description = "WeavePace: Multiscale Wavelet Flow for Adaptive Action Pacing in Vision-Language-Action Models"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "h5py>=3.10.0",
+    "imageio>=2.34.0",
+    "imageio-ffmpeg>=0.5.1",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+    "pyyaml>=6.0",
+    "safetensors>=0.4.5",
+    "sentencepiece>=0.2.0",
+    "torch>=2.5.0",
+    "transformers==4.53.2",
+]
+
+[project.optional-dependencies]
+pusht-3d = [
+    "gymnasium>=0.29.1",
+    "mani-skill>=3.0.0b0",
+    "sapien>=3.0.0b0",
+]
+sim-pour = [
+    "mujoco>=3.3.7",
+    "numba>=0.60.0",
+    "scikit-image>=0.24.0",
+    "scipy>=1.13.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,127 @@
+{
+  "action_loss_mask": "per-step mask on channels 0..8; padding and channels 9..31 get zero loss",
+  "alpha_bounds": [
+    1,
+    2.5
+  ],
+  "alpha_normalization": "(alpha-1)/1.5",
+  "cameras": [
+    "external",
+    "cup_close",
+    "wrist"
+  ],
+  "control_dt": 0.05,
+  "execution_prefix": 8,
+  "executor": "one 8-D joint/jaw target per 0.05 s; pace is not used for execution",
+  "history": null,
+  "horizon": 16,
+  "language": "Pick up the bottle, pour 60 ml of water into the beaker, then return the bottle to its original pad and release it.",
+  "nu_bounds": [
+    0.5,
+    2.5
+  ],
+  "nu_inference": "normalized channel8 clamped to [-1,1] after flow sampling; diagnostic only",
+  "nu_normalization": "nu-1.5",
+  "observation_steps": 1,
+  "outputs": [
+    {
+      "index": 0,
+      "name": "joint1_absolute_target",
+      "unit": "rad"
+    },
+    {
+      "index": 1,
+      "name": "joint2_absolute_target",
+      "unit": "rad"
+    },
+    {
+      "index": 2,
+      "name": "joint3_absolute_target",
+      "unit": "rad"
+    },
+    {
+      "index": 3,
+      "name": "joint4_absolute_target",
+      "unit": "rad"
+    },
+    {
+      "index": 4,
+      "name": "joint5_absolute_target",
+      "unit": "rad"
+    },
+    {
+      "index": 5,
+      "name": "joint6_absolute_target",
+      "unit": "rad"
+    },
+    {
+      "index": 6,
+      "name": "joint7_absolute_target",
+      "unit": "rad"
+    },
+    {
+      "index": 7,
+      "name": "total_jaw_target",
+      "unit": "m"
+    },
+    {
+      "index": 8,
+      "name": "nu",
+      "unit": "nominal_feedback_reference_steps"
+    }
+  ],
+  "padded_channels": 32,
+  "proprio": [
+    {
+      "index": 0,
+      "name": "joint1_measured_qpos",
+      "unit": "rad"
+    },
+    {
+      "index": 1,
+      "name": "joint2_measured_qpos",
+      "unit": "rad"
+    },
+    {
+      "index": 2,
+      "name": "joint3_measured_qpos",
+      "unit": "rad"
+    },
+    {
+      "index": 3,
+      "name": "joint4_measured_qpos",
+      "unit": "rad"
+    },
+    {
+      "index": 4,
+      "name": "joint5_measured_qpos",
+      "unit": "rad"
+    },
+    {
+      "index": 5,
+      "name": "joint6_measured_qpos",
+      "unit": "rad"
+    },
+    {
+      "index": 6,
+      "name": "joint7_measured_qpos",
+      "unit": "rad"
+    },
+    {
+      "index": 7,
+      "name": "measured_total_jaw_opening",
+      "unit": "m"
+    }
+  ],
+  "reference_clock": "pace = this step's reference advance / nominal advance (1.0 = nominal speed); zero-motion steps count as 1",
+  "reference_segments": "per-episode phase index (not a trajectory-progress fraction)",
+  "rgb_shape": [
+    384,
+    384,
+    3
+  ],
+  "semantics": "pouring_feedback_reference_nu_v6",
+  "source_tau": "not used: no source trajectory",
+  "valid_channels": 9,
+  "version": 6
+}

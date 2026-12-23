@@ -1,0 +1,28 @@
+{
+  "alphas": [
+    1.0,
+    2.5
+  ],
+  "cameras": [
+    "external",
+    "cup_close",
+    "wrist"
+  ],
+  "control_hz": 20,
+  "execution_prefix": 8,
+  "horizon": 16,
+  "nfe": 10,
+  "observation_steps": 1,
+  "report_metrics": [
+    "success",
+    "water_error_ml",
+    "spill_ml",
+    "episode_steps",
+    "paired_common_success_steps",
+    "failures"
+  ],
+  "requires_trained_checkpoint": true,
+  "sampling_seed": 7,
+  "split": "val",
+  "test_policy": "one final audit after frozen model selection; no repeated tuning on test"
+}
